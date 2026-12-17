@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmad Ashir — Senior Unity Game Developer</title>
+<meta name="description" content="Ahmad Ashir, Senior Unity Game Developer and Team Lead in Lahore. 20 games and prototypes for Android, iOS, WebGL and PC.">
+<meta property="og:title" content="Ahmad Ashir — Senior Unity Game Developer">
+<meta property="og:description" content="20 games and prototypes built in Unity: hyper-casual, simulation, action and multiplayer.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0A0E15">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C8F560'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' text-anchor='middle' fill='%230A0E15'%3EAA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0E15;--bg2:#0D121B;--card:#111723;--line:#1E2636;--line2:#2A3447;--text:#E8ECF2;--head:#F7F9FB;--muted:#A3ADBE;--dim:#8893A6;--accent:#C8F560;--accent2:#E2FF9E}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}a:hover{color:var(--accent2)}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;color:var(--head);margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.btn{display:inline-block;text-decoration:none;font-weight:600;font-size:16px;padding:15px 26px;border-radius:12px;transition:background .15s,border-color .15s}
+.btn-solid{background:var(--accent);color:var(--bg)}.btn-solid:hover{background:var(--accent2);color:var(--bg)}
+.btn-ghost{border:1px solid var(--line2);color:var(--head)}.btn-ghost:hover{border-color:var(--accent);color:var(--head)}
+section{border-top:1px solid #161D2A}
+.alt{background:var(--bg2)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px}
+
+header{position:sticky;top:0;z-index:10;background:rgba(10,14,21,.92);backdrop-filter:blur(8px);border-bottom:1px solid #161D2A}
+nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--head);font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px}
+.logo b{width:40px;height:40px;border-radius:10px;background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:16px}
+.menu{display:flex;align-items:center;gap:28px}
+.menu a:not(.btn){color:#C3CBD8;text-decoration:none;font-weight:500;font-size:15px}.menu a:not(.btn):hover{color:var(--head)}
+.menu .btn{padding:11px 20px;font-size:15px;border-radius:10px}
+
+.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:96px;padding-bottom:88px}
+.hero-text{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero h1{font-size:clamp(40px,6vw,68px);line-height:1.04;letter-spacing:-.02em}
+.lead{margin:0;font-size:18px;line-height:1.6;color:var(--muted);max-width:600px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;padding-top:8px}
+.stats{flex:1 1 340px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stat{padding:24px}.stat strong{display:block;font-family:'Space Grotesk',sans-serif;font-size:44px;color:var(--head)}.stat strong.hi{color:var(--accent)}
+.stat span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+
+.section{padding-top:88px;padding-bottom:96px;display:flex;flex-direction:column;gap:32px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.sec-head>div{display:flex;flex-direction:column;gap:10px}
+.sec-head h2{font-size:44px;line-height:1.1}
+.sec-head p{margin:0;font-size:15px;line-height:1.6;color:var(--muted);max-width:420px}
+
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font:600 14px Inter,sans-serif;padding:11px 18px;min-height:44px;border-radius:999px;cursor:pointer;background:transparent;color:#C3CBD8;border:1px solid var(--line2)}
+.chip span{opacity:.7;font-weight:500}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--line2)}
+.card[hidden]{display:none}
+.shot{position:relative;aspect-ratio:16/9;background:#172030 radial-gradient(circle at 1px 1px,#232D40 1px,transparent 0) 0 0/18px 18px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.shot-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;line-height:1.15;color:#3A4760;text-align:center;padding:0 28px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#172030}
+.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#C3CBD8;background:#1A2232;border-radius:6px;padding:4px 8px}
+.card h3{margin-top:4px;font-size:20px;line-height:1.25}
+.card p{margin:0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.links{margin-top:auto;padding-top:8px;display:flex;gap:18px;flex-wrap:wrap}
+.links a{font-size:14px;font-weight:600;text-decoration:none}
+
+.about{display:flex;flex-wrap:wrap;gap:56px;align-items:flex-start;padding-top:88px;padding-bottom:88px}
+.photo{flex:0 1 320px;width:320px;max-width:100%;aspect-ratio:4/5;border-radius:16px;background:#172030;overflow:hidden;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:96px;font-weight:700;color:#2A3650}
+.photo img{width:100%;height:100%;object-fit:cover}
+.about-text{flex:999 1 480px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.about-text h2{font-size:40px;line-height:1.15}
+.about-text>p{margin:0;font-size:17px;line-height:1.7;color:var(--muted)}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding-top:8px}
+.edu .box{padding:22px}
+.edu small{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim)}
+.edu h3{font-size:18px;margin-top:8px}
+.edu p{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.skills .box{padding:26px;display:flex;flex-direction:column;gap:12px}
+.skills h3{font-size:19px}
+.skills p{margin:0;font-size:15px;line-height:1.7;color:var(--muted)}
+
+.contact{display:flex;flex-wrap:wrap;gap:48px;align-items:center;justify-content:space-between;padding-top:96px;padding-bottom:96px}
+.contact-text{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:18px}
+.contact-text h2{font-size:clamp(36px,5vw,56px);line-height:1.08}
+.contact-text p{margin:0;font-size:17px;line-height:1.6;color:var(--muted)}
+.contact-list{flex:1 1 300px;min-width:0;display:flex;flex-direction:column}
+.contact-list a,.contact-list div{display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);color:var(--head);text-decoration:none;font-size:16px}
+.contact-list a:hover span:last-child{color:var(--accent)}
+.contact-list div{border-bottom:0}
+.contact-list span:first-child{color:var(--dim)}
+
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:28px;padding-bottom:28px;font-size:14px;color:var(--dim)}
+
+@media (max-width:640px){
+  .wrap{padding:0 20px}
+  .menu{gap:18px}.menu a:not(.btn){font-size:14px}
+  .hero{padding-top:56px;padding-bottom:56px}
+  .sec-head h2{font-size:34px}.about-text h2{font-size:30px}
+  .grid{grid-template-columns:1fr}
+  .section,.about,.contact{padding-top:64px;padding-bottom:64px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.btn{transition:none}.card:hover{transform:none}}
+</style>
+<script>
+function imgFallback(img){
+  // try .jpg if .png is missing, then fall back to the title tile
+  if(!img.dataset.tried){img.dataset.tried='1';img.src=img.src.replace(/\.png$/,'.jpg');}
+  else{img.remove();}
+}
+</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#top" class="logo"><b>AA</b>Ahmad Ashir</a>
+    <div class="menu">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact" class="btn btn-solid">Hire me</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div class="hero-text">
+      <div class="eyebrow">Senior Unity Developer · Team Lead · Lahore</div>
+      <h1>I build mobile, web and PC games that people actually play.</h1>
+      <p class="lead">Six-plus years shipping 2D and 3D games in Unity for Android, iOS, WebGL and PC: hyper-casual, simulation, action and multiplayer. I own the whole loop, from gameplay architecture and AI to optimization and release.</p>
+      <div class="ctas">
+        <a href="#work" class="btn btn-solid">See my work</a>
+        <a href="https://www.youtube.com/@ahmadashirdev" target="_blank" rel="noopener" class="btn btn-ghost">Watch gameplay reels ↗</a>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="box stat"><strong>6+</strong><span>years in Unity &amp; C#</span></div>
+      <div class="box stat"><strong>20</strong><span>games &amp; prototypes</span></div>
+      <div class="box stat"><strong class="hi">9</strong><span>live on Google Play</span></div>
+      <div class="box stat"><strong>4</strong><span>platforms: Android, iOS, WebGL, PC</span></div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap section">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">Selected work</div>
+          <h2>Games I designed and built</h2>
+        </div>
+        <p>Every title below was designed, developed and optimized by me, from first prototype to final build.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Filter projects">
+        <button type="button" class="chip" data-f="all" aria-pressed="true">All <span>20</span></button>
+        <button type="button" class="chip" data-f="play" aria-pressed="false">On Google Play <span>9</span></button>
+        <button type="button" class="chip" data-f="multi" aria-pressed="false">Multiplayer <span>3</span></button>
+        <button type="button" class="chip" data-f="brand" aria-pressed="false">Brand campaigns <span>2</span></button>
+        <button type="button" class="chip" data-f="proto" aria-pressed="false">Prototypes &amp; demos <span>9</span></button>
+      </div>
+      <div class="grid" id="grid">
+      <article class="card" data-cats="play multi">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Paintball Battle Arena 5v5 PvP</span>
+          <img src="images/paintball-battle-arena-5v5-pvp.png" alt="Paintball Battle Arena 5v5 PvP gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Google Play</span><span class="tag">Multiplayer</span><span class="tag">FPS</span></div>
+          <h3>Paintball Battle Arena 5v5 PvP</h3>
+          <p>Competitive 5v5 paintball shooter with Capture the Flag, Team Deathmatch and Free-for-All across three arenas.</p>
+          <div class="links"><a href="https://play.google.com/store/apps/details?id=com.shockwavegames.paintball.battle.arena" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="play">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Border Patrol Police Game</span>
+          <img src="images/border-patrol-police-game.png" alt="Border Patrol Police Game gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Google Play</span><span class="tag">3D Sim</span></div>
+          <h3>Border Patrol Police Game</h3>
+          <p>Checkpoint officer sim: scan documents, weigh vehicles and stop contraband across multiple chapters plus an endless mode.</p>
+          <div class="links"><a href="https://play.google.com/store/apps/details?id=com.shockwavegames.border.patrol.police.simulator" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="play">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Quarantine Zombie Border Zone</span>
+          <img src="images/quarantine-zombie-border-zone.png" alt="Quarantine Zombie Border Zone gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Google Play</span><span class="tag">FPS</span><span class="tag">AI</span></div>
+          <h3>Quarantine Zombie Border Zone</h3>
+          <p>Screen arrivals in an infection zone. Custom FPS controller, symptom scanning, quarantine queues and NPC decision AI built on SOLID patterns.</p>
+          <div class="links"><a href="https://play.google.com/store/apps/details?id=com.ironbyte.quarantine.border.patrol.zone" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/watch?v=OazqZQ0V-WQ" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="play">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Car For Trade: Auto Seller Sim</span>
+          <img src="images/car-for-trade-auto-seller-sim.png" alt="Car For Trade: Auto Seller Sim gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Google Play</span><span class="tag">Tycoon</span></div>
+          <h3>Car For Trade: Auto Seller Sim</h3>
+          <p>Grow from junkyard dealer to dealership tycoon. Third-person controller, NPC buyer queues, car AI and saved progression.</p>
+          <div class="links"><a href="https://play.google.com/store/apps/details?id=com.blackfootgames.car.dealer.tycoon.idle.game" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/watch?v=HFCShWAyxow" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="play multi">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Foosball PvP: Table Football</span>
+          <img src="images/foosball-pvp-table-football.png" alt="Foosball PvP: Table Football gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Google Play</span><span class="tag">Local PvP</span><span class="tag">2D</span></div>
+          <h3>Foosball PvP: Table Football</h3>
+          <p>Physics-driven table soccer with PvP and PvAI, three control schemes and AI that scales in difficulty.</p>
+          <div class="links"><a href="https://play.google.com/store/apps/details?id=com.shockwavegames.foosball.champions" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/watch?v=6JRDAnkV8qU" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="play">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Collect Stack Build Dash</span>
+          <img src="images/collect-stack-build-dash.png" alt="Collect Stack Build Dash gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Google Play</span><span class="tag">Hyper-casual</span></div>
+          <h3>Collect Stack Build Dash</h3>
+          <p>Collect tiles, grow a crowd and out-build rival teams. Crowd-follow logic, procedural blocks and AI pathfinding.</p>
+          <div class="links"><a href="https://play.google.com/store/apps/details?id=com.shockwavegames.collect.stack.build" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/watch?v=6BZ6HQ-5_kw" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="play">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Dunk Dash 3D</span>
+          <img src="images/dunk-dash-3d.png" alt="Dunk Dash 3D gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Google Play</span><span class="tag">Hyper-casual</span></div>
+          <h3>Dunk Dash 3D</h3>
+          <p>Basketball runner: stack balls, dodge hurdles and time your dunks. Stack collection, shooting logic and blended animation.</p>
+          <div class="links"><a href="https://play.google.com/store/apps/details?id=com.shockwavegames.dunk.dash" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/watch?v=zknPUwLgrvU" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="play">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Guess Image.io</span>
+          <img src="images/guess-image-io.png" alt="Guess Image.io gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Google Play</span><span class="tag">io-style</span></div>
+          <h3>Guess Image.io</h3>
+          <p>Claim territory to reveal a hidden picture while rivals try to steal your unprotected ground.</p>
+          <div class="links"><a href="https://play.google.com/store/apps/details?id=com.shockwavegames.guess.image" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="play">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Only Climb: Parkour Adventure</span>
+          <img src="images/only-climb-parkour-adventure.png" alt="Only Climb: Parkour Adventure gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Google Play</span><span class="tag">TPS</span></div>
+          <h3>Only Climb: Parkour Adventure</h3>
+          <p>Endless vertical parkour with a third-person controller and tuned jump mechanics.</p>
+          <div class="links"><a href="https://play.google.com/store/apps/details?id=com.appworks.only.up.parkour.adventure" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="multi proto">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Knockdown Challenge</span>
+          <img src="images/knockdown-challenge.png" alt="Knockdown Challenge gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">WebGL</span><span class="tag">Multiplayer</span></div>
+          <h3>Knockdown Challenge</h3>
+          <p>Last one standing on a shrinking grid. Custom pathfinding, AI navigation and synced multiplayer, optimized for the browser.</p>
+          <div class="links"><a href="https://ahmad-ashir.itch.io/knockdown-game" target="_blank" rel="noopener">Play on itch.io <span aria-hidden="true">↗</span></a><a href="https://www.youtube.com/watch?v=wOJDqYxZI8E" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="brand">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Shiro: Campaign Game</span>
+          <img src="images/shiro-campaign-game.png" alt="Shiro: Campaign Game gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Brand</span><span class="tag">Firebase</span></div>
+          <h3>Shiro: Campaign Game</h3>
+          <p>Promotional swipe-to-clean game for Shiro, with a Firebase leaderboard, saved player data and PaintIn3D effects.</p>
+          <div class="links"><a href="https://www.youtube.com/watch?v=JJMpY5bxgZc" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="brand">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Velo Catch</span>
+          <img src="images/velo-catch.png" alt="Velo Catch gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Brand</span><span class="tag">2D</span></div>
+          <h3>Velo Catch</h3>
+          <p>Branded catcher for Velo: pick a flavour, catch the matching cans and beat the clock.</p>
+          <div class="links"><a href="https://www.youtube.com/watch?v=CTFlJ7HzNyw" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="proto">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Nurbury</span>
+          <img src="images/nurbury.png" alt="Nurbury gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">PC</span><span class="tag">Horror</span></div>
+          <h3>Nurbury</h3>
+          <p>First-person psychological horror prototype. Hallucination effects, AI triggers and lighting built for tension over combat.</p>
+          <div class="links"><a href="https://www.youtube.com/watch?v=mhhSz-NHepg" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="proto">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Ski Surfer</span>
+          <img src="images/ski-surfer.png" alt="Ski Surfer gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Arcade</span><span class="tag">Physics</span></div>
+          <h3>Ski Surfer</h3>
+          <p>Race AI behind speeding boats. Rope physics, ramp jumps and responsive lateral control.</p>
+          <div class="links"><a href="https://www.youtube.com/watch?v=_ERr28VUNdE" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="proto">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Zombie DeadRails Shooter</span>
+          <img src="images/zombie-deadrails-shooter.png" alt="Zombie DeadRails Shooter gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Shooter</span><span class="tag">Waves</span></div>
+          <h3>Zombie DeadRails Shooter</h3>
+          <p>Defend a moving train with front and rear turrets, wave spawning and aim, range and fire-rate upgrades.</p>
+          <div class="links"><a href="https://www.youtube.com/watch?v=TCeSEKlk_qM" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="proto">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Missile Run Down</span>
+          <img src="images/missile-run-down.png" alt="Missile Run Down gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">TPS</span><span class="tag">Destruction</span></div>
+          <h3>Missile Run Down</h3>
+          <p>Race AI down a collapsing tower as missiles tear floors apart. Multi-floor destruction synced to impacts.</p>
+          <div class="links"><a href="https://www.youtube.com/watch?v=haRa-jzcz5w" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="proto">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Demolition Drop</span>
+          <img src="images/demolition-drop.png" alt="Demolition Drop gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Puzzle</span><span class="tag">Physics</span></div>
+          <h3>Demolition Drop</h3>
+          <p>Place charges to topple buildings. Fractured-mesh destruction with debris pooling and LOD for mobile.</p>
+          <div class="links"><a href="https://www.youtube.com/watch?v=HE2uOOmz4U0" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="proto">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Untattoo Master</span>
+          <img src="images/untattoo-master.png" alt="Untattoo Master gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">2D</span><span class="tag">Drawing</span></div>
+          <h3>Untattoo Master</h3>
+          <p>Recreate tattoo designs for customers, scored by pixel-by-pixel accuracy against the reference.</p>
+          <div class="links"><a href="https://www.youtube.com/watch?v=ITH0JLrbJ5Q" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="proto">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Row-A-Goal</span>
+          <img src="images/row-a-goal.png" alt="Row-A-Goal gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Strategy</span><span class="tag">AI</span></div>
+          <h3>Row-A-Goal</h3>
+          <p>Tic-tac-toe with physics throws. Turn-based player vs AI with grid detection and win logic.</p>
+          <div class="links"><a href="https://www.youtube.com/watch?v=88syBtr-IEA" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="card" data-cats="proto">
+        <div class="shot">
+          <span class="shot-title" aria-hidden="true">Tower Block Puzzle</span>
+          <img src="images/tower-block-puzzle.png" alt="Tower Block Puzzle gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">Puzzle</span><span class="tag">Grid</span></div>
+          <h3>Tower Block Puzzle</h3>
+          <p>Drag-and-drop shape fitting with grid snapping and free or restricted placement modes.</p>
+          <div class="links"><a href="https://www.youtube.com/watch?v=Yh-EPoAZTHo" target="_blank" rel="noopener">Watch <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="alt">
+    <div class="wrap about">
+      <div class="photo"><img src="images/me.jpg" alt="Ahmad Ashir" onerror="this.parentNode.textContent='AA'"></div>
+      <div class="about-text">
+        <div class="eyebrow">About</div>
+        <h2>Gameplay systems first, then everything that makes them fast.</h2>
+        <p>I'm a game designer and developer working across mobile, PC and AR/VR. My focus is gameplay systems and mechanics, rapid prototyping, multiplayer and scalable architecture, and I lead teams that ship hyper-casual, simulation and action titles, some reaching millions of downloads.</p>
+        <div class="edu">
+          <div class="box"><small>2021 – 2023</small><h3>MSc Data Science</h3><p>Superior University, Lahore</p></div>
+          <div class="box"><small>2015 – 2019</small><h3>BS Information Technology</h3><p>Superior University, Lahore. Final-year project: RaceUp, a multiplayer racer in Unity + Photon PUN</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap section">
+      <div class="sec-head"><div><div class="eyebrow">Toolkit</div><h2>Skills &amp; tools</h2></div></div>
+      <div class="skills">
+        <div class="box"><h3>Engine &amp; languages</h3><p>Unity 2D/3D, physics, AI, UI, animation · Photon PUN multiplayer · C# · C++ basics</p></div>
+        <div class="box"><h3>Gameplay &amp; live ops</h3><p>Gameplay systems · economy &amp; progression · level design · VFX &amp; shaders · Firebase · ads &amp; IAP monetization · optimization</p></div>
+        <div class="box"><h3>Architecture</h3><p>SOLID · OOP · modular systems · State, Singleton and Object Pooling patterns</p></div>
+        <div class="box"><h3>Tools &amp; team</h3><p>Git · Plastic SCM · Jira · Trello · DOTween · Shader Graph · team leadership · rapid prototyping</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt">
+    <div class="wrap contact">
+      <div class="contact-text">
+        <div class="eyebrow">Contact</div>
+        <h2>Have a game to build? Let's talk.</h2>
+        <p>Open to full-time roles, contract work and studio partnerships.</p>
+        <div style="padding-top:8px"><a href="mailto:official.ashir11@gmail.com" class="btn btn-solid">official.ashir11@gmail.com</a></div>
+      </div>
+      <div class="contact-list">
+        <a href="tel:+923017081546"><span>Phone</span><span>+92 301 7081546</span></a>
+        <a href="https://www.linkedin.com/in/ahmad-ashir/" target="_blank" rel="noopener"><span>LinkedIn</span><span>ahmad-ashir ↗</span></a>
+        <a href="https://www.youtube.com/@ahmadashirdev" target="_blank" rel="noopener"><span>YouTube</span><span>@ahmadashirdev ↗</span></a>
+        <a href="https://ahmad-ashir.itch.io/" target="_blank" rel="noopener"><span>itch.io</span><span>ahmad-ashir ↗</span></a>
+        <div><span>Based in</span><span>Lahore, Pakistan</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Ahmad Ashir</span><span>Built with care, like the games.</span></div></footer>
+
+<script>
+document.querySelectorAll('.chip').forEach(function(chip){
+  chip.addEventListener('click',function(){
+    var f=chip.dataset.f;
+    document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',c===chip?'true':'false');});
+    document.querySelectorAll('#grid .card').forEach(function(card){
+      card.hidden=!(f==='all'||card.dataset.cats.split(' ').indexOf(f)!==-1);
+    });
+  });
+});
+</script>
+</body>
+</html>
