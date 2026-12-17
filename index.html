@@ -64,7 +64,8 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-
 .card[hidden]{display:none}
 .shot{position:relative;aspect-ratio:16/9;background:#172030 radial-gradient(circle at 1px 1px,#232D40 1px,transparent 0) 0 0/18px 18px;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .shot-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;line-height:1.15;color:#3A4760;text-align:center;padding:0 28px}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#172030}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.shot .blur{position:absolute;inset:-24px;background-size:cover;background-position:center;filter:blur(22px) brightness(.45) saturate(1.2)}
 .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#C3CBD8;background:#1A2232;border-radius:6px;padding:4px 8px}
@@ -114,9 +115,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </style>
 <script>
 function imgFallback(img){
-  // try .jpg if .png is missing, then fall back to the title tile
-  if(!img.dataset.tried){img.dataset.tried='1';img.src=img.src.replace(/\.png$/,'.jpg');}
-  else{img.remove();}
+  // try the next image source; if none is left, show the title tile
+  var next=(img.dataset.next||'').split('|').filter(Boolean);
+  if(next.length){img.dataset.next=next.slice(1).join('|');img.src=next[0];}
+  else{var b=img.previousElementSibling;if(b&&b.className==='blur')b.remove();img.remove();}
+}
+function imgLoaded(img){
+  var b=img.previousElementSibling;
+  if(b&&b.className==='blur')b.style.backgroundImage='url("'+img.currentSrc+'")';
 }
 </script>
 </head>
@@ -173,7 +179,8 @@ function imgFallback(img){
       <article class="card" data-cats="play multi">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Paintball Battle Arena 5v5 PvP</span>
-          <img src="images/paintball-battle-arena-5v5-pvp.png" alt="Paintball Battle Arena 5v5 PvP gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_395ecff858834814be0549e8abd635c4~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_395ecff858834814be0549e8abd635c4~mv2.png" data-next="" alt="Paintball Battle Arena 5v5 PvP gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Google Play</span><span class="tag">Multiplayer</span><span class="tag">FPS</span></div>
@@ -185,7 +192,8 @@ function imgFallback(img){
       <article class="card" data-cats="play">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Border Patrol Police Game</span>
-          <img src="images/border-patrol-police-game.png" alt="Border Patrol Police Game gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_854e55047626446d9c7b5fa1a4130efb~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_854e55047626446d9c7b5fa1a4130efb~mv2.png" data-next="" alt="Border Patrol Police Game gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Google Play</span><span class="tag">3D Sim</span></div>
@@ -197,7 +205,8 @@ function imgFallback(img){
       <article class="card" data-cats="play">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Quarantine Zombie Border Zone</span>
-          <img src="images/quarantine-zombie-border-zone.png" alt="Quarantine Zombie Border Zone gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_a6a1c29ad09940d0ae78c73467615167~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_a6a1c29ad09940d0ae78c73467615167~mv2.png" data-next="https://i.ytimg.com/vi/OazqZQ0V-WQ/hqdefault.jpg" alt="Quarantine Zombie Border Zone gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Google Play</span><span class="tag">FPS</span><span class="tag">AI</span></div>
@@ -209,7 +218,8 @@ function imgFallback(img){
       <article class="card" data-cats="play">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Car For Trade: Auto Seller Sim</span>
-          <img src="images/car-for-trade-auto-seller-sim.png" alt="Car For Trade: Auto Seller Sim gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_594d060665424d91b6fcfe8f3daf8444~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_594d060665424d91b6fcfe8f3daf8444~mv2.png" data-next="https://i.ytimg.com/vi/HFCShWAyxow/hqdefault.jpg" alt="Car For Trade: Auto Seller Sim gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Google Play</span><span class="tag">Tycoon</span></div>
@@ -221,7 +231,8 @@ function imgFallback(img){
       <article class="card" data-cats="play multi">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Foosball PvP: Table Football</span>
-          <img src="images/foosball-pvp-table-football.png" alt="Foosball PvP: Table Football gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_37da12e95cbd4b1d8f8784ecae1bb4b9~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_37da12e95cbd4b1d8f8784ecae1bb4b9~mv2.png" data-next="https://i.ytimg.com/vi/6JRDAnkV8qU/hqdefault.jpg" alt="Foosball PvP: Table Football gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Google Play</span><span class="tag">Local PvP</span><span class="tag">2D</span></div>
@@ -233,7 +244,8 @@ function imgFallback(img){
       <article class="card" data-cats="play">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Collect Stack Build Dash</span>
-          <img src="images/collect-stack-build-dash.png" alt="Collect Stack Build Dash gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_214ae3a1753f429e8770769381a041a6~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_214ae3a1753f429e8770769381a041a6~mv2.png" data-next="https://i.ytimg.com/vi/6BZ6HQ-5_kw/hqdefault.jpg" alt="Collect Stack Build Dash gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Google Play</span><span class="tag">Hyper-casual</span></div>
@@ -245,7 +257,8 @@ function imgFallback(img){
       <article class="card" data-cats="play">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Dunk Dash 3D</span>
-          <img src="images/dunk-dash-3d.png" alt="Dunk Dash 3D gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_89d256036fd6422e90be2c542bb9fb81~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_89d256036fd6422e90be2c542bb9fb81~mv2.png" data-next="https://i.ytimg.com/vi/zknPUwLgrvU/hqdefault.jpg" alt="Dunk Dash 3D gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Google Play</span><span class="tag">Hyper-casual</span></div>
@@ -257,7 +270,8 @@ function imgFallback(img){
       <article class="card" data-cats="play">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Guess Image.io</span>
-          <img src="images/guess-image-io.png" alt="Guess Image.io gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_513f996bc1e04eadbfba0ab082783f16~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_513f996bc1e04eadbfba0ab082783f16~mv2.png" data-next="" alt="Guess Image.io gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Google Play</span><span class="tag">io-style</span></div>
@@ -269,7 +283,8 @@ function imgFallback(img){
       <article class="card" data-cats="play">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Only Climb: Parkour Adventure</span>
-          <img src="images/only-climb-parkour-adventure.png" alt="Only Climb: Parkour Adventure gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_38ed50c0b3fb468fae15db746c04a19c~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_38ed50c0b3fb468fae15db746c04a19c~mv2.png" data-next="" alt="Only Climb: Parkour Adventure gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Google Play</span><span class="tag">TPS</span></div>
@@ -281,7 +296,8 @@ function imgFallback(img){
       <article class="card" data-cats="multi proto">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Knockdown Challenge</span>
-          <img src="images/knockdown-challenge.png" alt="Knockdown Challenge gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_bcbfd8f85bf1444382c1a103b5d76ca5~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_bcbfd8f85bf1444382c1a103b5d76ca5~mv2.png" data-next="https://i.ytimg.com/vi/wOJDqYxZI8E/hqdefault.jpg" alt="Knockdown Challenge gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">WebGL</span><span class="tag">Multiplayer</span></div>
@@ -293,7 +309,8 @@ function imgFallback(img){
       <article class="card" data-cats="brand">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Shiro: Campaign Game</span>
-          <img src="images/shiro-campaign-game.png" alt="Shiro: Campaign Game gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_bf97534e5be449cbbf151c82f4f7039f~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_bf97534e5be449cbbf151c82f4f7039f~mv2.png" data-next="https://i.ytimg.com/vi/JJMpY5bxgZc/hqdefault.jpg" alt="Shiro: Campaign Game gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Brand</span><span class="tag">Firebase</span></div>
@@ -305,7 +322,8 @@ function imgFallback(img){
       <article class="card" data-cats="brand">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Velo Catch</span>
-          <img src="images/velo-catch.png" alt="Velo Catch gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://i.ytimg.com/vi/CTFlJ7HzNyw/hqdefault.jpg" data-next="" alt="Velo Catch gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Brand</span><span class="tag">2D</span></div>
@@ -317,7 +335,8 @@ function imgFallback(img){
       <article class="card" data-cats="proto">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Nurbury</span>
-          <img src="images/nurbury.png" alt="Nurbury gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_943514fc07c647c384ef13333da6796f~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_943514fc07c647c384ef13333da6796f~mv2.png" data-next="https://i.ytimg.com/vi/mhhSz-NHepg/hqdefault.jpg" alt="Nurbury gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">PC</span><span class="tag">Horror</span></div>
@@ -329,7 +348,8 @@ function imgFallback(img){
       <article class="card" data-cats="proto">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Ski Surfer</span>
-          <img src="images/ski-surfer.png" alt="Ski Surfer gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_c15f9f3ff9124cfcbbf80ee7fbe33848~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_c15f9f3ff9124cfcbbf80ee7fbe33848~mv2.png" data-next="https://i.ytimg.com/vi/_ERr28VUNdE/hqdefault.jpg" alt="Ski Surfer gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Arcade</span><span class="tag">Physics</span></div>
@@ -341,7 +361,8 @@ function imgFallback(img){
       <article class="card" data-cats="proto">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Zombie DeadRails Shooter</span>
-          <img src="images/zombie-deadrails-shooter.png" alt="Zombie DeadRails Shooter gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_9b31848015094eacb66eaf76ac2c842f~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_9b31848015094eacb66eaf76ac2c842f~mv2.png" data-next="https://i.ytimg.com/vi/TCeSEKlk_qM/hqdefault.jpg" alt="Zombie DeadRails Shooter gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Shooter</span><span class="tag">Waves</span></div>
@@ -353,7 +374,8 @@ function imgFallback(img){
       <article class="card" data-cats="proto">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Missile Run Down</span>
-          <img src="images/missile-run-down.png" alt="Missile Run Down gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_b162471a8a4044848ca86351d755cffe~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_b162471a8a4044848ca86351d755cffe~mv2.png" data-next="https://i.ytimg.com/vi/haRa-jzcz5w/hqdefault.jpg" alt="Missile Run Down gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">TPS</span><span class="tag">Destruction</span></div>
@@ -365,7 +387,8 @@ function imgFallback(img){
       <article class="card" data-cats="proto">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Demolition Drop</span>
-          <img src="images/demolition-drop.png" alt="Demolition Drop gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_f2c90f6f641244a4b4467fe323872c39~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_f2c90f6f641244a4b4467fe323872c39~mv2.png" data-next="https://i.ytimg.com/vi/HE2uOOmz4U0/hqdefault.jpg" alt="Demolition Drop gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Puzzle</span><span class="tag">Physics</span></div>
@@ -377,7 +400,8 @@ function imgFallback(img){
       <article class="card" data-cats="proto">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Untattoo Master</span>
-          <img src="images/untattoo-master.png" alt="Untattoo Master gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_c94eb953142249f184accaafc0481ad9~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_c94eb953142249f184accaafc0481ad9~mv2.png" data-next="https://i.ytimg.com/vi/ITH0JLrbJ5Q/hqdefault.jpg" alt="Untattoo Master gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">2D</span><span class="tag">Drawing</span></div>
@@ -389,7 +413,8 @@ function imgFallback(img){
       <article class="card" data-cats="proto">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Row-A-Goal</span>
-          <img src="images/row-a-goal.png" alt="Row-A-Goal gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_b7afc999b813401faf0d332e5d6e0c47~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_b7afc999b813401faf0d332e5d6e0c47~mv2.png" data-next="https://i.ytimg.com/vi/88syBtr-IEA/hqdefault.jpg" alt="Row-A-Goal gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Strategy</span><span class="tag">AI</span></div>
@@ -401,7 +426,8 @@ function imgFallback(img){
       <article class="card" data-cats="proto">
         <div class="shot">
           <span class="shot-title" aria-hidden="true">Tower Block Puzzle</span>
-          <img src="images/tower-block-puzzle.png" alt="Tower Block Puzzle gameplay screenshot" loading="lazy" onerror="imgFallback(this)">
+          <div class="blur" aria-hidden="true"></div>
+          <img src="https://static.wixstatic.com/media/eea5be_a7db42ba18d14198a6dedc06de73cce5~mv2.png/v1/fit/w_960,h_540,q_85/eea5be_a7db42ba18d14198a6dedc06de73cce5~mv2.png" data-next="https://i.ytimg.com/vi/Yh-EPoAZTHo/hqdefault.jpg" alt="Tower Block Puzzle gameplay screenshot" loading="lazy" onload="imgLoaded(this)" onerror="imgFallback(this)">
         </div>
         <div class="body">
           <div class="tags"><span class="tag">Puzzle</span><span class="tag">Grid</span></div>
